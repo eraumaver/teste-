@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Área do Usuário</title>
+  <style>
+    body {
+      background: #111;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+    }
+
+    .logout {
+      margin-top: 30px;
+      padding: 10px 20px;
+      background: #dc3545;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      cursor: pointer;
+    }
+
+    .logout:hover {
+      background: #c82333;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Bem-vindo à Área do Usuário!</h1>
+  <p>Você está logado com sucesso.</p>
+
+  <button class="logout" onclick="logout()">Sair</button>
+
+  <script>
+    // Verifica se está logado
+    if (localStorage.getItem("loggedIn") !== "true") {
+      window.location.href = "login.html";
+    }
+
+    function logout() {
+      localStorage.removeItem("loggedIn");
+      window.location.href = "login.html"; // Redireciona para login
+    }
+  </script>
+
+</body>
+</html>
