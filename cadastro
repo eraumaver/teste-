@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Cadastro</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f0f0f;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .register-box {
+      background: #1a1a1a;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .register-box h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: none;
+      border-radius: 5px;
+      background: #2a2a2a;
+      color: #fff;
+    }
+
+    input[readonly] {
+      background: #333;
+      color: #aaa;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      background: #007bff;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #777;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="register-box">
+    <h2>Criar Conta</h2>
+    <form id="registerForm">
+      <label for="username">Nome de usuário</label>
+      <input type="text" id="username" required>
+
+      <label for="password">Senha</label>
+      <input type="password" id="password" required>
+
+      <label for="confirm-password">Confirmar senha</label>
+      <input type="password" id="confirm-password" required>
+
+      <label for="invite">Código de convite</label>
+      <input type="text" id="invite" value="85gaq" readonly>
+
+      <button type="submit">Registrar</button>
+    </form>
+    <div class="footer">
+      Já tem conta? <a href="login.html" style="color: #0af;">Entrar</a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("registerForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirm-password").value;
+      const invite = document.getElementById("invite").value;
+
+      // Verificar se as senhas coincidem
+      if (password !== confirmPassword) {
+        alert("As senhas não coincidem.");
+        return;
+      }
+
+      // Armazenar o usuário no localStorage
+      const user = {
+        username: username,
+        password: password,
+        inviteCode: invite
+      };
+
+      // Salvar o usuário no localStorage (ex: em um array)
+      let users = JSON.parse(localStorage.getItem("users")) || [];
+      users.push(user);
+      localStorage.setItem("users", JSON.stringify(users));
+
+      alert("Conta registrada com sucesso!");
+      window.location.href = "login.html"; // Redireciona para login
+    });
+  </script>
+
+</body>
+</html>
